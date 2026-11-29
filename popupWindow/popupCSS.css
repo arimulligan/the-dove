@@ -160,3 +160,194 @@ div, ul, li {
 input[type="range"] {
     accent-color: #F28705;
 }
+
+
+/* =========================================
+   BIBLE VERSE MANAGER
+   ========================================= */
+
+.section-title {
+    font-size: 20px;
+    border: 5px solid #04668C;
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.bible-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
+}
+
+.bible-manager label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #F2A007;
+    margin-top: 5px;
+}
+
+.bible-manager select {
+    width: 100%;
+    color: #F28705;
+    background-color: #04668C;
+    border: 2px solid #04668C;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.bible-manager select option {
+    background-color: #04668C;
+    color: #F2A007;
+}
+
+.verse-number-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.verse-number-row > div {
+    display: flex;
+    flex-direction: column;
+    width: 33%;
+}
+
+.verse-number-row input {
+    width: 100%;
+    background-color: #04668C;
+    color: #F2A007;
+    border: 2px solid #04668C;
+    border-radius: 6px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.add-verse-button {
+    width: 100%;
+    margin: 8px 0;
+    background-color: #F2A007;
+    color: #04668C;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.add-verse-button:hover {
+    background-color: #F28705;
+}
+
+.add-verse-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.bible-status {
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    color: #F2A007;
+}
+
+.bible-status.success {
+    color: #c5ffce;
+}
+
+.bible-status.error {
+    color: #ffcccc;
+}
+
+.verse-collection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.verse-card {
+    background-color: #04668C;
+    border: 2px solid #04668C;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.verse-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.verse-card-details strong {
+    color: #F2A007;
+    font-size: 15px;
+}
+
+.verse-translation {
+    color: #b9e8f3;
+    font-size: 11px;
+}
+
+.verse-card-details p {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.delete-verse-button {
+    background-color: #F28705;
+    color: #04668C;
+    font-weight: bold;
+    padding: 5px 10px;
+    align-self: flex-end;
+    margin: 0;
+}
+
+.delete-verse-button:hover {
+    background-color: #F2A007;
+}
+
+.empty-collection {
+    text-align: center;
+    color: #F2A007;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.small-note {
+    font-size: 10px !important;
+    text-align: center !important;
+}
+
+/* Better popup scrolling */
+.bg-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.bible-manager input:focus,
+.bible-manager select:focus {
+    outline: 2px solid #F2A007;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #F2A007;
+    border-radius: 20px;
+}
