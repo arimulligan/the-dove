@@ -7,7 +7,7 @@
     "content_scripts": [
         {
             "matches": ["<all_urls>", "*://*/*"],
-            "js": ["content-script.js", "bibleVerses.js"]
+            "js": ["bibleVerses.js", "content-script.js"]
         }
     ],
     "web_accessible_resources": [

@@ -436,50 +436,6 @@
         return updatedVerses;
     }
 
-
-    async function getRandomVerse() {
-        const verses = await getVerses();
-
-        if (!verses.length) {
-            return null;
-        }
-
-        const index = Math.floor(
-            Math.random() * verses.length
-        );
-
-        const selectedVerse = verses[index];
-
-        // If this verse hasn't had its text fetched yet,
-        // fetch it now and store the text locally.
-        if (!selectedVerse.text) {
-            try {
-                const text = await fetchPassage(
-                    selectedVerse.translation,
-                    selectedVerse.reference
-                );
-
-                selectedVerse.text = text;
-
-                await saveVerses(verses);
-
-            } catch (error) {
-                console.error(
-                    "Could not fetch selected Bible verse:",
-                    error
-                );
-
-                return {
-                    ...selectedVerse,
-                    text: "Unable to retrieve verse text. " +
-                        "Please check your connection."
-                };
-            }
-        }
-
-        return selectedVerse;
-    }
-
     // Public shared API
     window.DoveBibleVerses = {
         STORAGE_KEY,
@@ -493,7 +449,6 @@
         fetchPassage,
         addVerse,
         deleteVerse,
-        getRandomVerse,
         createVerseId,
         createReference
     };
