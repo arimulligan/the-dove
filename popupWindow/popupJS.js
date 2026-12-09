@@ -10,49 +10,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 // =============================================
 
 function loadSettings() {
-    const value = document.getElementById("remIntervalsValue");
     const input = document.getElementById("remIntervals");
 
     chrome.storage.sync.get("reminderInterval", data => {
-        const interval = data.reminderInterval;
-
-        if (interval) {
-            const hours = Math.floor(interval / 60);
-            const minutes = interval % 60;
-
-            input.value = hours + (minutes / 60);
-            value.textContent =
-                hours + " hour(s), and " + minutes + " mins.";
-        } else {
-            value.textContent = "0 hour(s), and 1 min.";
-        }
+        input.value = data.reminderInterval ?? 60; // Default to 60 minutes if not set
     });
 
-    input.addEventListener("input", event => {
-        const time = getMinutesHours(event);
-
-        value.textContent =
-            time[0] + " hour(s), and " + time[1] + " mins.";
-    });
-
-    input.addEventListener("mouseup", event => {
+    input.addEventListener("change", event => {
         const reminderInterval = event.target.value;
-
-        const minutes = parseInt(
-            ((reminderInterval - 0.017) / (5.0 - 0.017))
-            * (300 - 1) + 1
-        );
-
-        chrome.storage.sync.set(
-            { reminderInterval: minutes },
-            () => {
-                alert(
-                    "I will now fly down and remind you\n" +
-                    "through quotes, verses, and sassy questions every:\n\n" +
-                    minutes + " minutes."
-                );
-            }
-        );
+        chrome.storage.sync.set({ reminderInterval: reminderInterval });
     });
 
     function onOrOffButton(storageVar, elementId) {
@@ -103,18 +69,6 @@ function loadSettings() {
             }
         );
     });
-}
-
-function getMinutesHours(event) {
-    const decimalHours = event.target.value;
-    const n = new Date(0, 0);
-
-    n.setMinutes(+Math.round(decimalHours * 60));
-
-    return [
-        n.getHours(),
-        n.getMinutes()
-    ];
 }
 
 function checkIfBackgroundScriptWorks(message) {
