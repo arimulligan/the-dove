@@ -238,7 +238,7 @@
         return normalized;
     }
 
-    function isEnglishTranslation(translation) {
+    function isCoolTranslation(translation) {
         const lang = String(
             translation.language || ""
         ).toLowerCase();
@@ -246,15 +246,19 @@
         return (
             lang === "en" ||
             lang.includes("english") ||
-            lang.includes("eng")
+            lang.includes("eng") ||
+            lang === "da" ||
+            lang.includes("danish") ||
+            lang === "mi" ||
+            lang.includes("maori")
         );
     }
 
-    async function getEnglishTranslations() {
+    async function getCoolTranslations() {
         const translations = await getTranslations();
 
         return translations
-            .filter(isEnglishTranslation)
+            .filter(isCoolTranslation)
             .sort((a, b) => {
                 if (a.id === "kjv") return -1;
                 if (b.id === "kjv") return 1;
@@ -444,7 +448,7 @@
         saveVerses,
         initializeDefaults,
         getTranslations,
-        getEnglishTranslations,
+        getEnglishTranslations: getCoolTranslations,
         getBooks,
         fetchPassage,
         addVerse,
