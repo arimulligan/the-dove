@@ -11,14 +11,21 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 function loadSettings() {
     const input = document.getElementById("remIntervals");
+    const fontSizeInput = document.getElementById("fontSize");
 
-    chrome.storage.sync.get("reminderInterval", data => {
+    chrome.storage.sync.get(["reminderInterval", "fontSize"], data => {
         input.value = data.reminderInterval ?? 60; // Default to 60 minutes if not set
+        fontSizeInput.value = data.fontSize ?? 12; // Default to 12pt if not set
     });
 
     input.addEventListener("change", event => {
-        const reminderInterval = event.target.value;
+        const reminderInterval = Number(event.target.value);
         chrome.storage.sync.set({ reminderInterval: reminderInterval });
+    });
+
+    fontSizeInput.addEventListener("change", event => {
+        const fontSize = Number(event.target.value);
+        chrome.storage.sync.set({ fontSize: fontSize });
     });
 
     function onOrOffButton(storageVar, elementId) {

@@ -14,9 +14,13 @@ function getDoveTextContainer() {
             const index = Math.floor(Math.random() * verses.length);
             const verse = verses[index];
 
-            const verseElement = document.createElement("div");
-            verseElement.textContent = `${verse.text} (${verse.reference})`;
-            container.appendChild(verseElement);
+            chrome.storage.sync.get(['fontSize'], (settings) => {
+                const verseElement = document.createElement("div");
+                verseElement.textContent = `${verse.text} (${verse.reference})`;
+                verseElement.style.fontSize = `${ptToPx(settings.fontSize ?? 12)}px`;
+
+                container.appendChild(verseElement);
+            });
         });
     } catch (error) {
         console.error(error);
@@ -24,9 +28,16 @@ function getDoveTextContainer() {
     return container;
 }
 
+function ptToPx(pt, dpi = 96) {
+  if (typeof pt !== 'number' || Number.isNaN(pt)) {
+    return null; // Return null for invalid input
+  }
+  return (pt * dpi) / 72;
+}
+
 
 // DOVE REMINDER
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message) => {
     if (message.action === "doveReminding") {
 
         const existingDove = document.getElementById("The-Dove-Extension-Area");
