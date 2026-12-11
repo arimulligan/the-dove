@@ -61,19 +61,6 @@ h4 {
     vertical-align: text-bottom;
 }
 
-/* Settings Cog */
-.settings-cog {
-    position: relative;
-    left: 15%;
-    top: -10px;
-    width: 30px;
-    height: 30px;
-    background-image: url('/images/settingsCog.png');
-    background-size: contain;
-    border: none;
-    background-color: transparent;
-}
-
 /* Dark Blue Background */
 .bg-container {
     background-color: transparent;
@@ -118,144 +105,6 @@ button {
     transition: background-color 0.3s ease;
 }
 
-#deleteButton {
-    background-image: url('/images/trashClosed.png');
-    width: 25px;
-    height: 45px;
-    background-size: contain;
-    background-repeat: no-repeat;
-    padding: 0px;
-    margin-left: 0px;
-    background-color: transparent;
-}
-
-#deleteButton:hover {
-    background-image: url('/images/trashOpen.png');
-    width: 30px;
-    height: 50px;
-}
-
-/* Nav-Bar Buttons */
-.boxes {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    width: 100%;
-}
-
-.unselected-box, .selected-box  {
-    border-radius: 10px;
-    background-color: #F2A007;
-    position: relative;
-    text-align: center;
-    text-decoration-thickness: auto;
-    width: 30%;
-}
-
-.unselected-box:focus, .selected-box {
-    outline: 0;
-    background-color: #F28705;
-
-}
-
-.unselected-box:after, .selected-box::after{
-    content: '';
-    position: absolute;
-    border: 2px solid #8C5C4A;
-    border-radius: 10px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(100% - 1px);
-    height: calc(100% - 1px);
-}
-
-.unselected-box:hover:after, .selected-box::after {
-    bottom: 2px;
-    left: 2px;
-}
-.unselected-box:hover {
-    background-color: #F28705;
-}
-
-.coolText {
-    color: #8C5C4A;
-}
-
-/* Global Styles */
-div, ul, li {
-    background-color: transparent;
-}
-
-/* Placeholder Styling */
-::placeholder {
-    color: #F2A007;
-}
-
-/* Task List */
-ul {
-    display: flex;
-    gap: 5px;
-    flex-direction: column;
-    list-style-type: none;
-    padding: 0;
-}
-
-ul div {
-    display: flex;
-    justify-content: space-between;
-    flex-direction: row;
-    gap: 5px;
-    align-items: center;
-    align-content: center;
-    border:5px solid #04668C;
-    border-radius: 10px;
-}
-
-li {
-    cursor: move;
-    display: flex;
-    justify-content:space-between;
-    flex-direction: row;
-    gap: 5px;
-    align-items: center;
-    background-color: rgba(4, 102, 140, 0.5);
-    border-radius: 10px;
-    padding-left: 10px;
-    padding-right: 10px;
-}
-
-.notDrag {
-    cursor:auto;
-}
-
-/* each text point in the list */
-span {
-    color:#F2A007;
-    width: 75vw;
-    word-wrap:break-word;
-}
-
-#bulletPoint {
-    width: 25px;
-    height: 25px;
-    background-image: url('/images/draggableBulletUI.png');
-    background-size: contain;
-    background-repeat: no-repeat;
-    border: none !important;
-    border-radius: 0% !important;
-}
-
-/* for countdown timer */
-.timer-container {
-    display: flex;
-    flex-direction:row;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 50%;
-    position: relative;
-}
-
 .edit-buttons {
     position: relative;
     width: 110px;
@@ -275,42 +124,18 @@ span {
     border: #04668C solid 3px;
 }
 
-button#redirectBtn {
-    top: 50%;
-    width: 75px;
-    left: 46%;
-}
-
-.countdown {
-    position: relative;
+/* Global Styles */
+div, ul, li {
     background-color: transparent;
-    font-size:large;
-    text-align: center;
 }
 
-.circular-progress {
-    width: 40vw;
-    height: 40vw;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    transition: 0.5s;
-    background-color: #04668C;
-    flex-direction: column;
+/* Placeholder Styling */
+::placeholder {
+    color: #F2A007;
 }
 
-.circular-bg {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 50vw;
-    height: 50vw;
-    content: "";
-    position: relative;
-    border-radius: 50%;
-    background-color: #04668C;
+.notDrag {
+    cursor:auto;
 }
 
 /* Default containers */
@@ -336,31 +161,284 @@ input[type="range"] {
     accent-color: #F28705;
 }
 
-/* WORK & REST DOVE */
-.dove-text {
-    color: #F2A007;
-    background-color: #04668C;
-    padding: 20px;
-    padding-bottom: 10px;
-    padding-top: 10px;
-    border-radius: 50px;
+
+/*BIBLE VERSE MANAGER*/
+
+.section-title {
+    font-size: 20px;
+    border: 5px solid #04668C;
+    border-radius: 10px;
+    padding: 8px;
+    margin-top: 15px;
+    width: -webkit-fill-available;
 }
 
-.dove-countdown-before, .dove-countdown-after {
-    color: rgba(242, 160, 7, 0.3);
-    background-color: rgba(4, 102, 140, 0.5);
-    border-radius: 50px;
-    font-size:medium;
-    font-weight: 700;
-    padding: 5px;
-    align-self: flex-end;
+.bible-manager {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    padding: 8px;
 }
-.dove-countdown {
-    font-weight: 900;
+
+.bible-manager label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #F2A007;
+    margin-top: 5px;
+}
+
+.bible-manager select {
+    width: 100%;
     color: #F28705;
-    background-color: rgba(4, 102, 140, 0.5);
-    border-radius: 50px;
-    font-size: larger;
+    background-color: #04668C;
+    border: 2px solid #04668C;
+    border-radius: 6px;
+    padding: 8px;
+}
+
+.bible-manager select option {
+    background-color: #04668C;
+    color: #F2A007;
+}
+
+.verse-number-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+}
+
+.verse-number-row > div {
+    display: flex;
+    flex-direction: column;
+    width: 33%;
+}
+
+.verse-number-row input {
+    width: 100%;
+    background-color: #04668C;
+    color: #F2A007;
+    border: 2px solid #04668C;
+    border-radius: 6px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.add-verse-button {
+    width: 100%;
+    margin: 8px 0;
+    background-color: #F2A007;
+    color: #04668C;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.add-verse-button:hover {
+    background-color: #F28705;
+}
+
+.add-verse-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.bible-status {
+    font-size: 12px;
+    text-align: center;
+    padding: 5px;
+    color: #F2A007;
+}
+
+.bible-status.success {
+    color: #c5ffce;
+}
+
+.bible-status.error {
+    color: #ffcccc;
+}
+
+.verse-collection {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.verse-card {
+    background-color: #04668C;
+    border: 2px solid #04668C;
+    border-radius: 8px;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: -webkit-fill-available;
+}
+
+.verse-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.verse-card-details strong {
+    color: #F2A007;
+    font-size: 15px;
+}
+
+.verse-translation {
+    color: #b9e8f3;
+    font-size: 11px;
+}
+
+.verse-card-details p {
+    color: #ffffff;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 5px 0;
+}
+
+.delete-verse-button {
+    background-color: #F28705;
+    color: #04668C;
+    font-weight: bold;
+    padding: 5px 10px;
     align-self: flex-end;
+    margin: 0;
+}
+
+.delete-verse-button:hover {
+    background-color: #F2A007;
+}
+
+.empty-collection {
+    text-align: center;
+    color: #F2A007;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.small-note {
+    font-size: 10px !important;
+    text-align: center !important;
+}
+
+/* Better popup scrolling */
+.bg-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.bible-manager input:focus,
+.bible-manager select:focus {
+    outline: 2px solid #F2A007;
+}
+
+/* scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #F2A007;
+    border-radius: 20px;
+}
+/* Anything with the hidden attribute stays hidden,
+   even when a class gives it display: flex */
+[hidden] {
+    display: none !important;
+}
+
+/* COLLAPSIBLE SECTIONS */
+
+.settings-section {
+    width: 100%;
+}
+
+.section-title .section-toggle {
+    width: -webkit-fill-available;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.section-toggle:focus-visible {
+    outline: 2px solid #F2A007;
+    outline-offset: 4px;
+}
+
+.section-arrow {
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-right: 3px solid #F2A007;
+    border-bottom: 3px solid #F2A007;
+    transform: rotate(45deg);          /* pointing down = open */
+    transition: transform 0.2s ease;
+}
+
+.section-toggle[aria-expanded="false"] .section-arrow {
+    transform: rotate(-45deg);         /* pointing right = closed */
+}
+
+/* TEMPORARY STATUS MESSAGES */
+
+.bible-status {
+    transition: opacity 0.4s ease;
+}
+
+.bible-status.fading {
+    opacity: 0;
+}
+
+.bible-status:empty {
+    display: none;
+}
+
+/* VIEW BIBLE VERSES BUTTON */
+
+.view-verses-button {
+    width: 100%;
+    margin: 0 0 8px;
+    background-color: transparent;
+    color: #F2A007;
+    border: 2px solid #F2A007;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.view-verses-button:hover {
+    background-color: #04668C;
+}
+
+/* VERSES WINDOW */
+
+body.verses-window {
+    margin: 0;
+    background-color: #0388A6;
+}
+
+.verses-window-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-arrow,
+    .bible-status {
+        transition: none;
+    }
 }
