@@ -22,6 +22,11 @@
     "background": {
         "service_worker": "background.js"
     },
+    "icons": {
+        "16": "icons/doveLogo16.png",
+        "48": "icons/doveLogo48.png",
+        "128": "icons/doveLogo128.png"
+    },
     "action": {
         "default_popup": "/popupWindow/popupHTML.html",
         "default_title": "The Dove",
