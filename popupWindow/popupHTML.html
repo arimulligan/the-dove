@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -20,13 +19,25 @@
         <div class="bg-container" id="content">
             <h2>Settings</h2>
 
-            <h3 class="section-title">Interactive Dove</h3>
+            <section class="settings-section">
+            <h3 class="section-title">
+                <button class="section-toggle"
+                        data-section="dove"
+                        aria-expanded="true"
+                        aria-controls="doveSectionBody">
+                    <span>Interactive Dove</span>
+                    <span class="section-arrow" aria-hidden="true"></span>
+                </button>
+            </h3>
 
-            <div class="column-container">
+            <div id="doveSectionBody" class="column-container section-body">
                 <div class="row-container">
                     <h4>Turn on/off verses indefinitely</h4>
                     <button id="onOrOff" class="edit-buttons"></button>
                 </div>
+
+                <!-- Hidden while verses are turned off -->
+                <div class="column-container dove-dependent">
 
                 <div class="verse-number-row">
                     <h4>Verse frequency</h4>
@@ -62,13 +73,23 @@
                         </h4>
                     </div>
                 </div>
+                </div>
             </div>
+            </section>
 
+            <!-- Whole section is hidden while verses are turned off -->
+            <section class="settings-section dove-dependent">
             <h3 class="section-title">
-                Bible Verses
+                <button class="section-toggle"
+                        data-section="bible"
+                        aria-expanded="true"
+                        aria-controls="bibleSectionBody">
+                    <span>Bible Verses</span>
+                    <span class="section-arrow" aria-hidden="true"></span>
+                </button>
             </h3>
 
-            <div class="bible-manager">
+            <div id="bibleSectionBody" class="bible-manager section-body">
                 <h4>Choose which Bible verses to display</h4>
 
                 <div id="bibleStatus" class="bible-status">
@@ -132,18 +153,16 @@
                     Add verse to collection
                 </button>
 
+                <button id="viewVersesButton" class="view-verses-button">
+                    View Bible verses
+                </button>
+
                 <div id="addVerseMessage"
                      class="bible-status">
                 </div>
 
-                <hr>
-
-                <h4>Your Bible verse collection</h4>
-
-                <div id="verseCollection"
-                     class="verse-collection">
-                </div>
             </div>
+            </section>
         </div>
     </div>
 

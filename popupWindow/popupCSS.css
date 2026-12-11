@@ -170,7 +170,7 @@ input[type="range"] {
     border-radius: 10px;
     padding: 8px;
     margin-top: 15px;
-    width: 100%;
+    width: -webkit-fill-available;
 }
 
 .bible-manager {
@@ -274,7 +274,7 @@ input[type="range"] {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    width: 100%;
+    width: -webkit-fill-available;
 }
 
 .verse-card-details {
@@ -348,4 +348,97 @@ input[type="range"] {
 ::-webkit-scrollbar-thumb {
     background: #F2A007;
     border-radius: 20px;
+}
+/* Anything with the hidden attribute stays hidden,
+   even when a class gives it display: flex */
+[hidden] {
+    display: none !important;
+}
+
+/* COLLAPSIBLE SECTIONS */
+
+.settings-section {
+    width: 100%;
+}
+
+.section-title .section-toggle {
+    width: -webkit-fill-available;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.section-toggle:focus-visible {
+    outline: 2px solid #F2A007;
+    outline-offset: 4px;
+}
+
+.section-arrow {
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-right: 3px solid #F2A007;
+    border-bottom: 3px solid #F2A007;
+    transform: rotate(45deg);          /* pointing down = open */
+    transition: transform 0.2s ease;
+}
+
+.section-toggle[aria-expanded="false"] .section-arrow {
+    transform: rotate(-45deg);         /* pointing right = closed */
+}
+
+/* TEMPORARY STATUS MESSAGES */
+
+.bible-status {
+    transition: opacity 0.4s ease;
+}
+
+.bible-status.fading {
+    opacity: 0;
+}
+
+.bible-status:empty {
+    display: none;
+}
+
+/* VIEW BIBLE VERSES BUTTON */
+
+.view-verses-button {
+    width: 100%;
+    margin: 0 0 8px;
+    background-color: transparent;
+    color: #F2A007;
+    border: 2px solid #F2A007;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.view-verses-button:hover {
+    background-color: #04668C;
+}
+
+/* VERSES WINDOW */
+
+body.verses-window {
+    margin: 0;
+    background-color: #0388A6;
+}
+
+.verses-window-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .section-arrow,
+    .bible-status {
+        transition: none;
+    }
 }
