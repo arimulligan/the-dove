@@ -21,17 +21,27 @@ const NUMBER_SETTINGS = [
         min: 10,
         max: 300,
         fallback: DEFAULT_REMINDER_INTERVAL,
-        savedText: value => `Verse frequency set to every ${value} minutes.`
+        savedText: value => `The dove will now fly down every ${value} minutes.`
     },
     {
         inputId: "fontSize",
         key: "fontSize",
-        label: "Font size",
+        label: "Verse font size",
         unit: "pt",
         min: 8,
         max: 72,
         fallback: 12,
-        savedText: value => `Font size set to ${value} pt.`
+        savedText: value => `The dove will now display verses in a font size of ${value} pt.`
+    },
+    {
+        inputId: "position",
+        key: "position",
+        label: "Horizontal position (%)",
+        unit: "%",
+        min: 0,
+        max: 100,
+        fallback: 60,
+        savedText: value => `The dove will now be positioned ${value}% to the right.`
     }
 ];
 
@@ -164,7 +174,13 @@ function setupNumberSetting(setting, savedValue) {
  * setting while the dove's verses are turned off.
  */
 function applyOnOffState(button, enabled) {
-    button.textContent = enabled ? "Turn Off" : "Turn On";
+    if (enabled) {
+        button.classList.add("show-dove-button-off");
+        button.textContent = "Turn off the dove indefinitely";
+    } else {
+        button.classList.remove("show-dove-button-off");
+        button.textContent = "Turn on the dove";
+    }
 
     document.querySelectorAll(".dove-dependent").forEach(element => {
         element.hidden = !enabled;
@@ -246,11 +262,7 @@ const BIBLE_TOAST = "bible-status";
 const ADD_VERSE_TOAST = "add-verse";
 
 async function initializeBibleManager() {
-    showToast(
-        "Loading Bible translations...",
-        "info",
-        { id: BIBLE_TOAST, persist: true }
-    );
+    //showToast("Loading Bible translations...", "info", { id: BIBLE_TOAST, persist: true });
 
     try {
         await DoveBibleVerses.initializeDefaults();
@@ -264,7 +276,7 @@ async function initializeBibleManager() {
             translationSelect.value
         );
 
-        showToast("Bible translations loaded.", "success", { id: BIBLE_TOAST });
+        //showToast("Bible translations loaded.", "success", { id: BIBLE_TOAST });
 
     } catch (error) {
         console.error(error);
@@ -374,7 +386,7 @@ async function loadBooksForTranslation(translationId) {
             bookSelect.appendChild(option);
         });
 
-        showToast("Choose a translation and passage to add.", "info", { id: BIBLE_TOAST });
+        //showToast("Choose a translation and passage to add.", "info", { id: BIBLE_TOAST });
 
     } catch (error) {
         console.error(error);

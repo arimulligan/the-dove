@@ -29,43 +29,40 @@
             </h3>
 
             <div id="doveSectionBody" class="column-container section-body">
-                <div class="row-container">
-                    <h4>Turn on/off verses indefinitely</h4>
-                    <button id="onOrOff" class="edit-buttons"></button>
-                </div>
+                <button id="onOrOff" class="show-dove-button"></button>
 
                 <!-- Hidden while verses are turned off -->
                 <div class="column-container dove-dependent">
+                    <button id="showDoveNow" class="show-dove-button">
+                        Show the dove on my tab now!
+                    </button>
 
-                <div class="verse-number-row">
-                    <h4>Verse frequency</h4>
-                        <h4>Every</h4>
-                        <input id="remIntervals"
-                               type="number"
-                               min="10"
-                               max="300"
-                               style="height: 20%;"
-                               value="90">
-
-                        <h4>minutes.</h4>
-                </div>
-
-                <div class="verse-number-row"><h4>Font Size</h4><input id="fontSize"
-                               type="number"
-                               min="8"
-                               max="72"
-                               style="width: 20%;"
-                               value="12"></div>
-
-                <div class="row-container">
-                    <h4>Make dove fly down on current page?</h4>
-
-                    <div class="column-container">
-                        <button id="showDoveNow" class="edit-buttons">
-                            Show dove!
-                        </button>
+                    <div class="dove-interaction-inputs">
+                        <div>
+                            <label for="remIntervals">Verse frequency (in minutes)</label>
+                            <input id="remIntervals"
+                                    type="number"
+                                    min="10"
+                                    max="300"
+                                    value="90">
+                        </div>
+                        <div>
+                            <label for="position">Horizontal Position</label>
+                            <input id="position"
+                                    type="number"
+                                    min="0"
+                                    max="100"
+                                    value="60">
+                        </div>
+                        <div style="margin-top: auto;">
+                            <label for="fontSize">Font Size</label>
+                            <input id="fontSize"
+                                    type="number"
+                                    min="8"
+                                    max="72"
+                                    value="12">
+                        </div>
                     </div>
-                </div>
                 </div>
             </div>
             </section>

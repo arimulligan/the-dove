@@ -105,25 +105,6 @@ button {
     transition: background-color 0.3s ease;
 }
 
-.edit-buttons {
-    position: relative;
-    width: 110px;
-    height: 40px;
-    font-weight: 900;
-    background-color: #04668C;
-    border-radius: 30%;
-    color: #0388A6;
-    padding: 0%;
-    z-index: 10;
-    margin: 5px;
-}
-
-.edit-buttons:hover {
-    background-color: #0388A6;
-    color: #04668C;
-    border: #04668C solid 3px;
-}
-
 /* Global Styles */
 div, ul, li {
     background-color: transparent;
@@ -181,7 +162,7 @@ input[type="range"] {
     padding: 8px;
 }
 
-.bible-manager label {
+.bible-manager label, label {
     font-size: 13px;
     font-weight: bold;
     color: #F2A007;
@@ -202,7 +183,7 @@ input[type="range"] {
     color: #F2A007;
 }
 
-.verse-number-row {
+.verse-number-row, .dove-interaction-inputs {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -210,13 +191,13 @@ input[type="range"] {
     width: 100%;
 }
 
-.verse-number-row > div {
+.verse-number-row > div, .dove-interaction-inputs > div {
     display: flex;
     flex-direction: column;
     width: 33%;
 }
 
-.verse-number-row input {
+.verse-number-row input, .dove-interaction-inputs input {
     width: 100%;
     background-color: #04668C;
     color: #F2A007;
@@ -226,7 +207,7 @@ input[type="range"] {
     box-sizing: border-box;
 }
 
-.add-verse-button {
+.add-verse-button, .show-dove-button {
     width: 100%;
     margin: 8px 0;
     background-color: #F2A007;
@@ -235,13 +216,19 @@ input[type="range"] {
     border-radius: 8px;
 }
 
-.add-verse-button:hover {
+.add-verse-button:hover, .show-dove-button:hover {
     background-color: #F28705;
 }
 
-.add-verse-button:disabled {
+.add-verse-button:disabled, .show-dove-button:disabled {
     opacity: 0.6;
     cursor: wait;
+}
+
+.show-dove-button-off, .show-dove-button-off:hover {
+    background-color: transparent;
+    color: #F2A007;
+    border: 2px solid #F2A007;
 }
 
 .verse-collection {

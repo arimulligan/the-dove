@@ -91,6 +91,17 @@
         return container;
     }
 
+    async function getHorizontalPosition() {
+        try {
+            const positionData = await chrome.storage.sync.get("position");
+            const position = positionData.position ?? 60;
+            return position;
+        } catch (error) {
+            console.error("The Dove: failed to get position.", error);
+            return 60; // Default position if there's an error
+        }
+    }
+
     // ---------------------------------------------
     // The dove
     // ---------------------------------------------
@@ -105,76 +116,78 @@
         const standingBranchUrl = chrome.runtime.getURL("images/bigBranch.png");
 
         // Flying dove
-        const flyDoveImg = document.createElement("img");
-        flyDoveImg.src = flyingDoveGIFUrl;
-        flyDoveImg.style.position = "fixed";
-        flyDoveImg.style.left = "75%";
-        flyDoveImg.style.width = "200px";
-        flyDoveImg.style.height = "200px";
-        flyDoveImg.style.zIndex = "1000";
-        flyDoveImg.style.animation = "doveMoveDown 5s linear";
-        flyDoveImg.title = "Double click to soar away!";
+        const positionPromise = getHorizontalPosition();
+        positionPromise.then(position => {
+            const flyDoveImg = document.createElement("img");
+            flyDoveImg.src = flyingDoveGIFUrl;
+            flyDoveImg.style.position = "fixed";
+            flyDoveImg.style.left = `${position + 10}%`;
+            flyDoveImg.style.width = "200px";
+            flyDoveImg.style.height = "200px";
+            flyDoveImg.style.zIndex = "1000";
+            flyDoveImg.style.animation = "doveMoveDown 5s linear";
+            flyDoveImg.title = "Double click to soar away!";
 
-        // Branch
-        const risingBranchImg = document.createElement("img");
-        risingBranchImg.src = standingBranchUrl;
-        risingBranchImg.style.position = "fixed";
-        risingBranchImg.style.left = "65%";
-        risingBranchImg.style.width = "400px";
-        risingBranchImg.style.height = "250px";
-        risingBranchImg.style.zIndex = "999";
-        risingBranchImg.style.bottom = "0%";
-        risingBranchImg.style.animation = "branchMoveUp 5s linear";
-        risingBranchImg.title = "Double click to soar away!";
+            // Branch
+            const risingBranchImg = document.createElement("img");
+            risingBranchImg.src = standingBranchUrl;
+            risingBranchImg.style.position = "fixed";
+            risingBranchImg.style.left = `${position}%`;
+            risingBranchImg.style.width = "400px";
+            risingBranchImg.style.height = "250px";
+            risingBranchImg.style.zIndex = "999";
+            risingBranchImg.style.bottom = "0%";
+            risingBranchImg.style.animation = "branchMoveUp 5s linear";
+            risingBranchImg.title = "Double click to soar away!";
 
-        // Animation and styles. This lives inside the dove area, so it is
-        // removed together with the dove instead of piling up in <head>.
-        const style = document.createElement("style");
+            // Animation and styles. This lives inside the dove area, so it is
+            // removed together with the dove instead of piling up in <head>.
+            const style = document.createElement("style");
 
-        style.textContent = `
-            @keyframes doveMoveDown {
-                0% { bottom: 120%; }
-                100% { bottom: 200px; }
-            }
+            style.textContent = `
+                @keyframes doveMoveDown {
+                    0% { bottom: 120%; }
+                    100% { bottom: 200px; }
+                }
 
-            @keyframes doveMoveUp {
-                0% { bottom: 200px; }
-                100% { bottom: 120%; }
-            }
+                @keyframes doveMoveUp {
+                    0% { bottom: 200px; }
+                    100% { bottom: 120%; }
+                }
 
-            @keyframes branchMoveUp {
-                0% { bottom: -20%; }
-                100% { bottom: 0%; }
-            }
+                @keyframes branchMoveUp {
+                    0% { bottom: -20%; }
+                    100% { bottom: 0%; }
+                }
 
-            @keyframes branchMoveDown {
-                0% { bottom: 0%; }
-                100% { bottom: -20%; }
-            }
+                @keyframes branchMoveDown {
+                    0% { bottom: 0%; }
+                    100% { bottom: -20%; }
+                }
 
-            #The-Dove-Extension-Area .dove-text {
-                width: 20%;
-                position: fixed;
-                left: 60%;
-                bottom: 300px;
-                color: white;
-                background-color: #04668c;
-                padding: 20px;
-                border-radius: 50px;
-                z-index: 1001;
-                display: none;
-            }
+                #The-Dove-Extension-Area .dove-text {
+                    width: 20%;
+                    position: fixed;
+                    left: ${position}%;
+                    bottom: 300px;
+                    color: white;
+                    background-color: #04668c;
+                    padding: 20px;
+                    border-radius: 50px;
+                    z-index: 1001;
+                    display: none;
+                }
 
-            #The-Dove-Extension-Area img:hover {
-                cursor: grab;
-            }
+                #The-Dove-Extension-Area img:hover {
+                    cursor: grab;
+                }
 
-            #The-Dove-Extension-Area *,
-            #The-Dove-Extension-Area label,
-            #The-Dove-Extension-Area div {
-                font-family: Arial;
-            }`;
-
+                #The-Dove-Extension-Area *,
+                #The-Dove-Extension-Area label,
+                #The-Dove-Extension-Area div {
+                    font-family: Arial;
+                }`;
+        })
         // Dove area
         const doveWorkArea = document.createElement("div");
         doveWorkArea.id = DOVE_AREA_ID;
@@ -197,7 +210,7 @@
                 flyDoveImg.style.bottom = "200px";
                 flyDoveImg.style.width = "100px";
                 flyDoveImg.style.height = "100px";
-                flyDoveImg.style.left = "80%";
+                flyDoveImg.style.left += 10;
 
                 doveTextPromise.then(element => {
                     doveText = element;
