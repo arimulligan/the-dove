@@ -432,7 +432,7 @@ body.verses-window {
     background-color: var(--toast-bg);
     color: var(--toast-text);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-    pointer-events: auto;
+    pointer-events: none;           /* clicks go through to the controls underneath */
     animation: toast-in 0.25s ease-out;
 }
 
@@ -466,6 +466,7 @@ body.verses-window {
 }
 
 .toast-close {
+    pointer-events: auto;           /* the only clickable part of a toast */
     flex: none;
     margin: 0;
     padding: 0 6px;
@@ -495,7 +496,8 @@ body.verses-window {
     animation: toast-countdown linear forwards;
 }
 
-.toast:hover .toast-timer,
+/* Pause the countdown while the dismiss button is hovered or focused */
+.toast:has(.toast-close:hover) .toast-timer,
 .toast:focus-within .toast-timer {
     animation-play-state: paused;
 }
@@ -547,4 +549,8 @@ body.verses-window {
         width: 100%;
         opacity: 0.6;
     }
+}
+
+.toast:not(.show) {
+    display: flex !important; /* from Bootstraps own CSS, to override the default display:none */
 }

@@ -1,7 +1,8 @@
 /* toast.js
  * Toast alerts: small messages that slide up at the bottom of the popup,
  * with a line along their bottom edge that shrinks to show how long is left.
- * Hovering over a toast pauses its timer so it can be read.
+ * Hovering over the × button pauses the timer. Everywhere else a toast lets
+ * clicks pass through, so it never blocks the controls underneath it.
  *
  *   showToast("Saved!", "success");
  *   showToast("Working...", "info", { id: "save", persist: true });
@@ -68,7 +69,7 @@ function showToast(message, type = "info", { id = null, persist = false } = {}) 
     const closeButton = document.createElement("button");
     closeButton.className = "toast-close";
     closeButton.setAttribute("aria-label", "Dismiss");
-    closeButton.textContent = "×";
+    closeButton.textContent = "x";
     closeButton.addEventListener("click", () => removeToast(toast));
 
     // The line along the bottom edge
