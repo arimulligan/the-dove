@@ -244,21 +244,6 @@ input[type="range"] {
     cursor: wait;
 }
 
-.bible-status {
-    font-size: 12px;
-    text-align: center;
-    padding: 5px;
-    color: #F2A007;
-}
-
-.bible-status.success {
-    color: #c5ffce;
-}
-
-.bible-status.error {
-    color: #ffcccc;
-}
-
 .verse-collection {
     display: flex;
     flex-direction: column;
@@ -318,11 +303,6 @@ input[type="range"] {
     color: #F2A007;
     font-size: 13px;
     padding: 10px;
-}
-
-.small-note {
-    font-size: 10px !important;
-    text-align: center !important;
 }
 
 /* Better popup scrolling */
@@ -393,20 +373,6 @@ input[type="range"] {
     transform: rotate(-45deg);         /* pointing right = closed */
 }
 
-/* TEMPORARY STATUS MESSAGES */
-
-.bible-status {
-    transition: opacity 0.4s ease;
-}
-
-.bible-status.fading {
-    opacity: 0;
-}
-
-.bible-status:empty {
-    display: none;
-}
-
 /* VIEW BIBLE VERSES BUTTON */
 
 .view-verses-button {
@@ -436,9 +402,149 @@ body.verses-window {
     padding: 15px;
 }
 
+/* TOAST ALERTS */
+
+#toastContainer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none;       /* only the toasts themselves are clickable */
+}
+
+.toast {
+    /* Colours live here so a theme can change them in one place */
+    --toast-bg: #012a3a;
+    --toast-text: #ffffff;
+    --toast-accent: #F2A007;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px 16px 12px;   /* extra room at the bottom for the line */
+    border-radius: 10px;
+    overflow: hidden;               /* keeps the line inside the rounded corners */
+    background-color: var(--toast-bg);
+    color: var(--toast-text);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    pointer-events: auto;
+    animation: toast-in 0.25s ease-out;
+}
+
+.toast-success { --toast-accent: #6fd08c; }
+.toast-error   { --toast-accent: #ff8a8a; }
+
+.toast.leaving {
+    animation: toast-out 0.25s ease-in forwards;
+}
+
+.toast-icon {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--toast-bg);
+    background-color: var(--toast-accent);
+}
+
+.toast-message {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--toast-text);
+    background-color: transparent;
+}
+
+.toast-close {
+    flex: none;
+    margin: 0;
+    padding: 0 6px;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.7;
+    color: var(--toast-text);
+    background-color: transparent;
+}
+
+.toast-close:hover,
+.toast-close:focus-visible {
+    opacity: 1;
+}
+
+/* The line that shows how much time is left */
+.toast-timer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--toast-accent);
+    transform-origin: left;
+    animation: toast-countdown linear forwards;
+}
+
+.toast:hover .toast-timer,
+.toast:focus-within .toast-timer {
+    animation-play-state: paused;
+}
+
+/* "Still working" toasts: a line that slides back and forth */
+.toast-timer.indeterminate {
+    width: 35%;
+    transform-origin: center;
+    animation: toast-working 1.2s ease-in-out infinite;
+}
+
+@keyframes toast-countdown {
+    from { transform: scaleX(1); }
+    to   { transform: scaleX(0); }
+}
+
+@keyframes toast-working {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(285%); }
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toast-out {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(16px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .section-arrow,
-    .bible-status {
+    .section-arrow {
         transition: none;
+    }
+
+    /* No sliding, but keep the countdown line: it's information */
+    .toast,
+    .toast.leaving {
+        animation: none;
+    }
+
+    .toast.leaving {
+        opacity: 0;
+    }
+
+    .toast-timer.indeterminate {
+        animation: none;
+        width: 100%;
+        opacity: 0.6;
     }
 }
