@@ -1,47 +1,103 @@
-/**
- * Selects a Bible verse from the user's saved collection.
- */
-function getDoveTextContainer() {
-    const container = document.createElement("div");
-    container.className = "dove-text";
+// =============================================
+// THE DOVE: content script
+// =============================================
+// The background script injects this file into the page only when it's
+// needed. Everything lives inside this function so that injecting it twice
+// can never cause "already declared" errors.
+(() => {
+    const DOVE_AREA_ID = "The-Dove-Extension-Area";
 
-    try {
-        chrome.storage.local.get(['doveBibleVerses'], async (result) => {
-            const verses = result.doveBibleVerses || [];
-            if (!verses.length) {
-                return null;
+    const NO_VERSES_MESSAGE =
+        "There are no bible verses to show you! " +
+        "Go into the extension and add some for yourself.";
+
+    const LOAD_ERROR_MESSAGE =
+        "The dove couldn't load your verses right now.";
+
+    // ---------------------------------------------
+    // Messages from the background script
+    // ---------------------------------------------
+
+    function handleMessage(message, sender, sendResponse) {
+        if (message.action === "ping") {
+            // Lets the background script check we're already loaded.
+            sendResponse({ ok: true });
+            return;
+        }
+
+        if (message.action === "doveReminding") {
+            try {
+                showDove();
+                sendResponse({ ok: true });
+            } catch (error) {
+                console.error("The Dove:", error);
+                sendResponse({ ok: false });
             }
-            const index = Math.floor(Math.random() * verses.length);
-            const verse = verses[index];
-
-            chrome.storage.sync.get(['fontSize'], (settings) => {
-                const verseElement = document.createElement("div");
-                verseElement.textContent = `${verse.text} (${verse.reference})`;
-                verseElement.style.fontSize = `${ptToPx(settings.fontSize ?? 12)}px`;
-
-                container.appendChild(verseElement);
-            });
-        });
-    } catch (error) {
-        console.error(error);
+        }
     }
-    return container;
-}
 
-function ptToPx(pt, dpi = 96) {
-  if (typeof pt !== 'number' || Number.isNaN(pt)) {
-    return null; // Return null for invalid input
-  }
-  return (pt * dpi) / 72;
-}
+    // If this file is ever injected into the same page twice, replace
+    // the old listener instead of adding a second one.
+    if (window.__theDoveListener) {
+        chrome.runtime.onMessage.removeListener(window.__theDoveListener);
+    }
+    window.__theDoveListener = handleMessage;
+    chrome.runtime.onMessage.addListener(handleMessage);
 
+    // ---------------------------------------------
+    // Speech bubble
+    // ---------------------------------------------
 
-// DOVE REMINDER
-chrome.runtime.onMessage.addListener((message) => {
-    if (message.action === "doveReminding") {
+    function ptToPx(pt, dpi = 96) {
+        if (typeof pt !== "number" || Number.isNaN(pt)) {
+            return null; // Return null for invalid input
+        }
+        return (pt * dpi) / 72;
+    }
 
-        const existingDove = document.getElementById("The-Dove-Extension-Area");
-        if (existingDove) {  existingDove.remove(); }
+    /**
+     * Builds the speech bubble with a random saved verse,
+     * or a friendly message if there are no verses yet.
+     */
+    async function buildDoveText() {
+        const container = document.createElement("div");
+        container.className = "dove-text";
+
+        const textElement = document.createElement("div");
+        container.appendChild(textElement);
+
+        try {
+            const [local, sync] = await Promise.all([
+                chrome.storage.local.get("doveBibleVerses"),
+                chrome.storage.sync.get("fontSize")
+            ]);
+
+            const verses = local.doveBibleVerses || [];
+
+            textElement.style.fontSize =
+                `${ptToPx(sync.fontSize ?? 12) || 16}px`;
+
+            if (verses.length) {
+                const verse = verses[Math.floor(Math.random() * verses.length)];
+                textElement.textContent = `${verse.text} (${verse.reference})`;
+            } else {
+                textElement.textContent = NO_VERSES_MESSAGE;
+            }
+        } catch (error) {
+            console.error("The Dove:", error);
+            textElement.textContent = LOAD_ERROR_MESSAGE;
+        }
+
+        return container;
+    }
+
+    // ---------------------------------------------
+    // The dove
+    // ---------------------------------------------
+
+    function showDove() {
+        const existingDove = document.getElementById(DOVE_AREA_ID);
+        if (existingDove) { existingDove.remove(); }
 
         // Image URLs
         const flyingDoveGIFUrl = chrome.runtime.getURL("images/flyingDove.gif");
@@ -71,17 +127,11 @@ chrome.runtime.onMessage.addListener((message) => {
         risingBranchImg.style.animation = "branchMoveUp 5s linear";
         risingBranchImg.title = "Double click to soar away!";
 
-        // Dove area
-        const doveWorkArea = document.createElement("div");
-        doveWorkArea.id = "The-Dove-Extension-Area";
-        doveWorkArea.appendChild(flyDoveImg);
-        doveWorkArea.appendChild(risingBranchImg);
-        document.body.appendChild(doveWorkArea);
-
-        // Animation and styles
+        // Animation and styles. This lives inside the dove area, so it is
+        // removed together with the dove instead of piling up in <head>.
         const style = document.createElement("style");
 
-        style.innerHTML = `
+        style.textContent = `
             @keyframes doveMoveDown {
                 0% { bottom: 120%; }
                 100% { bottom: 200px; }
@@ -125,9 +175,18 @@ chrome.runtime.onMessage.addListener((message) => {
                 font-family: Arial;
             }`;
 
-        document.head.appendChild(style);
+        // Dove area
+        const doveWorkArea = document.createElement("div");
+        doveWorkArea.id = DOVE_AREA_ID;
+        doveWorkArea.appendChild(style);
+        doveWorkArea.appendChild(flyDoveImg);
+        doveWorkArea.appendChild(risingBranchImg);
+        document.body.appendChild(doveWorkArea);
 
-        const doveText = getDoveTextContainer(flyDoveImg, risingBranchImg, flyingDoveGIFUrl);
+        // Start loading the verse straight away so it's ready on landing
+        const doveTextPromise = buildDoveText();
+        let doveText = null;
+        let leaving = false;
 
         // When dove finishes flying down
         flyDoveImg.addEventListener("animationend", event => {
@@ -140,47 +199,39 @@ chrome.runtime.onMessage.addListener((message) => {
                 flyDoveImg.style.height = "100px";
                 flyDoveImg.style.left = "80%";
 
-                doveWorkArea.appendChild(doveText);
+                doveTextPromise.then(element => {
+                    doveText = element;
 
-                doveText.style.display = "block";
+                    // The dove may already have been dismissed
+                    if (leaving || !doveWorkArea.isConnected) return;
+
+                    doveWorkArea.appendChild(element);
+                    element.style.display = "block";
+                });
 
             } else {
-                flyDoveImg.style.display = "none";
-                risingBranchImg.style.display = "none";
+                // Finished flying away, so clean everything up
+                doveWorkArea.remove();
             }
         });
 
         // Double click to make dove fly away
-        flyDoveImg.addEventListener("dblclick", () => {
-            flyAway(doveText, flyDoveImg, risingBranchImg, flyingDoveGIFUrl);
-        });
+        const flyAway = () => {
+            if (leaving) return;
+            leaving = true;
 
-        risingBranchImg.addEventListener("dblclick", () => {
-            flyAway(doveText, flyDoveImg, risingBranchImg, flyingDoveGIFUrl);
-        });
+            if (doveText) doveText.style.display = "none";
 
-    } else {
-        const existingDoveArea = document.getElementById("The-Dove-Extension-Area");
+            risingBranchImg.style.animation = "branchMoveDown 5s linear";
 
-        if (existingDoveArea) {
-            existingDoveArea.remove();
-        }
+            flyDoveImg.src = flyingDoveGIFUrl;
+            flyDoveImg.style.animation = "doveMoveUp 5s linear";
+            flyDoveImg.style.bottom = "200px";
+            flyDoveImg.style.width = "200px";
+            flyDoveImg.style.height = "200px";
+        };
+
+        flyDoveImg.addEventListener("dblclick", flyAway);
+        risingBranchImg.addEventListener("dblclick", flyAway);
     }
-
-    return true;
-});
-
-
-function flyAway(doveText, flyDoveImg, risingBranchImg, flyingDoveGIFUrl) {
-    risingBranchImg.style.animation = "branchMoveDown 5s linear";
-
-    doveText.style.display = "none";
-
-    flyDoveImg.src = flyingDoveGIFUrl;
-
-    flyDoveImg.style.animation = "doveMoveUp 5s linear";
-
-    flyDoveImg.style.bottom = "200px";
-    flyDoveImg.style.width = "200px";
-    flyDoveImg.style.height = "200px";
-}
+})();

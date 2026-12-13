@@ -1,24 +1,17 @@
 {
     "name": "Bible Verses on Current Tab",
-    "version": "1.0.0",
+    "version": "2.1.0",
     "description": "Display Bible verses on your current tab through a dove which flies down from the top of the page. The dove will display a Bible verse in a speech bubble.",
     "manifest_version": 3,
     "author": "Arianna Mulligan",
-    "content_scripts": [
-        {
-            "matches": ["<all_urls>", "*://*/*"],
-            "js": ["bibleVerses.js", "content-script.js"]
-        }
-    ],
     "web_accessible_resources": [
         {
             "resources": ["images/*"],
             "matches": ["<all_urls>"]
         }
     ],
-    "permissions": ["storage", "scripting", "activeTab", "tabs",
-    "declarativeNetRequest", "declarativeNetRequestWithHostAccess", "alarms", "notifications"],
-    "host_permissions": ["<all_urls>", "*://*/*"],
+    "permissions": ["storage", "scripting", "tabs", "alarms", "notifications"],
+    "host_permissions": ["<all_urls>"],
     "background": {
         "service_worker": "background.js"
     },
