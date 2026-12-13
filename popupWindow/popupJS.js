@@ -39,7 +39,7 @@ const NUMBER_SETTINGS = [
         label: "Horizontal position (%)",
         unit: "%",
         min: 0,
-        max: 100,
+        max: 77,
         fallback: 60,
         savedText: value => `The dove will now be positioned ${value}% to the right.`
     }
