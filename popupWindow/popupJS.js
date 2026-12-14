@@ -41,7 +41,7 @@ const NUMBER_SETTINGS = [
         min: 0,
         max: 77,
         fallback: 60,
-        savedText: value => `The dove will now be positioned ${value}% to the right.`
+        savedText: value => `The dove will now be positioned ${value}% from the left.`
     }
 ];
 
