@@ -1,7 +1,7 @@
 {
     "name": "Bible Verses on Current Tab",
     "version": "2.1.0",
-    "description": "Display Bible verses on your current tab through a dove which flies down from the top of the page. The dove will display a Bible verse in a speech bubble.",
+    "description": "A friendly dove flies onto your tab with a Bible verse. Choose your own verses, how often it visits, and more.",
     "manifest_version": 3,
     "minimum_chrome_version": "123",
     "author": "Arianna Mulligan",
