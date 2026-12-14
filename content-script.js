@@ -46,6 +46,29 @@
     chrome.runtime.onMessage.addListener(handleMessage);
 
     // ---------------------------------------------
+    // Theme
+    // ---------------------------------------------
+
+    function applyTheme(area, theme) {
+        // "light dark" follows the computer's setting
+        area.style.colorScheme =
+            theme === "light" || theme === "dark" ? theme : "light dark";
+    }
+
+    function handleStorageChange(changes, areaName) {
+        const area = document.getElementById(DOVE_AREA_ID);
+        if (area && areaName === "sync" && changes.theme) {
+            applyTheme(area, changes.theme.newValue);
+        }
+    }
+
+    if (window.__theDoveThemeListener) {
+        chrome.storage.onChanged.removeListener(window.__theDoveThemeListener);
+    }
+    window.__theDoveThemeListener = handleStorageChange;
+    chrome.storage.onChanged.addListener(handleStorageChange);
+
+    // ---------------------------------------------
     // Speech bubble
     // ---------------------------------------------
 
@@ -56,16 +79,45 @@
         return (pt * dpi) / 72;
     }
 
+    function createButton(label, onClick) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = label;
+        button.addEventListener("click", onClick);
+        return button;
+    }
+
+    async function copyText(text) {
+        try {
+            await navigator.clipboard.writeText(text);
+        } catch {
+            // navigator.clipboard doesn't exist on plain http pages
+            const box = document.createElement("textarea");
+            box.value = text;
+            document.body.appendChild(box);
+            box.select();
+            const copied = document.execCommand("copy");
+            box.remove();
+            if (!copied) throw new Error("Copy was blocked");
+        }
+    }
+
     /**
      * Builds the speech bubble with a random saved verse,
      * or a friendly message if there are no verses yet.
+     * "Fly away" is always there, so the dove can always be dismissed.
      */
-    async function buildDoveText() {
+    async function buildDoveText(flyAway) {
         const container = document.createElement("div");
         container.className = "dove-text";
 
         const textElement = document.createElement("div");
+        textElement.setAttribute("aria-live", "polite");
         container.appendChild(textElement);
+
+        const buttons = document.createElement("div");
+        buttons.className = "dove-buttons";
+        container.appendChild(buttons);
 
         try {
             const [local, sync] = await Promise.all([
@@ -79,8 +131,33 @@
                 `${ptToPx(sync.fontSize ?? 12) || 16}px`;
 
             if (verses.length) {
-                const verse = verses[Math.floor(Math.random() * verses.length)];
-                textElement.textContent = `${verse.text} (${verse.reference})`;
+                let index = Math.floor(Math.random() * verses.length);
+                const currentText = () =>
+                    `${verses[index].text} (${verses[index].reference})`;
+                textElement.textContent = currentText();
+
+                const copyButton = createButton("Copy verse", async () => {
+                    try {
+                        await copyText(currentText());
+                        copyButton.textContent = "Copied";
+                    } catch (error) {
+                        console.error("The Dove:", error);
+                        copyButton.textContent = "Couldn't copy";
+                    }
+                    setTimeout(() => { copyButton.textContent = "Copy verse"; }, 2000);
+                });
+
+                if (verses.length > 1) {
+                    buttons.appendChild(createButton("Show another", () => {
+                        // Jump 1 or more places on, so it's never the same one
+                        const step = 1 + Math.floor(Math.random() * (verses.length - 1));
+                        index = (index + step) % verses.length;
+                        textElement.textContent = currentText();
+                        copyButton.textContent = "Copy verse";
+                    }));
+                }
+
+                buttons.appendChild(copyButton);
             } else {
                 textElement.textContent = NO_VERSES_MESSAGE;
             }
@@ -88,6 +165,8 @@
             console.error("The Dove:", error);
             textElement.textContent = LOAD_ERROR_MESSAGE;
         }
+
+        buttons.appendChild(createButton("Fly away", flyAway));
 
         return container;
     }
@@ -109,6 +188,8 @@
 
     async function showDove() {
         const position = await getHorizontalPosition();
+        const { theme } = await chrome.storage.sync.get("theme")
+            .catch(() => ({})); // fall back to the computer's setting
 
         // Checked after the await, so two quick calls can't stack two doves
         const existingDove = document.getElementById(DOVE_AREA_ID);
@@ -128,7 +209,6 @@
         flyDoveImg.style.height = "200px";
         flyDoveImg.style.zIndex = "1000";
         flyDoveImg.style.animation = "doveMoveDown 5s linear";
-        flyDoveImg.title = "Double click to soar away!";
 
         // Branch
         const risingBranchImg = document.createElement("img");
@@ -140,7 +220,6 @@
         risingBranchImg.style.zIndex = "999";
         risingBranchImg.style.bottom = "0%";
         risingBranchImg.style.animation = "branchMoveUp 5s linear";
-        risingBranchImg.title = "Double click to soar away!";
 
         // Animation and styles. This lives inside the dove area, so it is
         // removed together with the dove instead of piling up in <head>.
@@ -167,21 +246,65 @@
                 100% { bottom: -20%; }
             }
 
+            /* Same colours as popupWindow/popupCSS.css */
+            #The-Dove-Extension-Area {
+                --bubble-bg: light-dark( #e6f3f8, #0b1a33);
+                --bubble-border: light-dark( #ffb884, #2b4774);
+                --bubble-text: light-dark( #d9691f, #f4efe6);
+                --accent: light-dark( #ffcba4, #d9691f);
+                --accent-hover: light-dark( #ffb884, #ee8136);
+                --on-accent: light-dark( #d9691f, #0b1a33);
+            }
+
             #The-Dove-Extension-Area .dove-text {
+                box-sizing: border-box;
                 width: 20%;
+                min-width: 300px;
+                max-height: calc(100vh - 320px);
+                overflow-y: auto;
                 position: fixed;
                 left: ${position}%;
                 bottom: 300px;
-                color: white;
-                background-color: #04668c;
+                color: var(--bubble-text);
+                background-color: var(--bubble-bg);
+                border: 2px solid var(--bubble-border);
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
                 padding: 20px;
-                border-radius: 50px;
+                border-radius: 28px;
                 z-index: 1001;
                 display: none;
             }
 
-            #The-Dove-Extension-Area img:hover {
-                cursor: grab;
+            #The-Dove-Extension-Area .dove-text div {
+                color: inherit;
+            }
+
+            #The-Dove-Extension-Area .dove-buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                margin-top: 12px;
+            }
+
+            /* "all: unset" stops the web page's button styles leaking in */
+            #The-Dove-Extension-Area button {
+                all: unset;
+                cursor: pointer;
+                padding: 6px 12px;
+                border-radius: 8px;
+                font: bold 13px/1.4 Arial, sans-serif;
+                color: var(--on-accent);
+                background-color: var(--accent);
+            }
+
+            #The-Dove-Extension-Area button:hover {
+                background-color: var(--accent-hover);
+            }
+
+            #The-Dove-Extension-Area button:focus-visible {
+                outline: 2px solid var(--bubble-text);
+                outline-offset: 2px;
             }
 
             #The-Dove-Extension-Area *,
@@ -193,15 +316,33 @@
         // Dove area
         const doveWorkArea = document.createElement("div");
         doveWorkArea.id = DOVE_AREA_ID;
+        applyTheme(doveWorkArea, theme);
         doveWorkArea.appendChild(style);
         doveWorkArea.appendChild(flyDoveImg);
         doveWorkArea.appendChild(risingBranchImg);
         document.body.appendChild(doveWorkArea);
 
-        // Start loading the verse straight away so it's ready on landing
-        const doveTextPromise = buildDoveText();
         let doveText = null;
         let leaving = false;
+
+        // The "Fly away" button
+        const flyAway = () => {
+            if (leaving) return;
+            leaving = true;
+
+            if (doveText) doveText.style.display = "none";
+
+            risingBranchImg.style.animation = "branchMoveDown 5s linear";
+
+            flyDoveImg.src = flyingDoveGIFUrl;
+            flyDoveImg.style.animation = "doveMoveUp 5s linear";
+            flyDoveImg.style.bottom = "200px";
+            flyDoveImg.style.width = "200px";
+            flyDoveImg.style.height = "200px";
+        };
+
+        // Start loading the verse straight away so it's ready on landing
+        const doveTextPromise = buildDoveText(flyAway);
 
         // When dove finishes flying down
         flyDoveImg.addEventListener("animationend", event => {
@@ -229,24 +370,5 @@
                 doveWorkArea.remove();
             }
         });
-
-        // Double click to make dove fly away
-        const flyAway = () => {
-            if (leaving) return;
-            leaving = true;
-
-            if (doveText) doveText.style.display = "none";
-
-            risingBranchImg.style.animation = "branchMoveDown 5s linear";
-
-            flyDoveImg.src = flyingDoveGIFUrl;
-            flyDoveImg.style.animation = "doveMoveUp 5s linear";
-            flyDoveImg.style.bottom = "200px";
-            flyDoveImg.style.width = "200px";
-            flyDoveImg.style.height = "200px";
-        };
-
-        flyDoveImg.addEventListener("dblclick", flyAway);
-        risingBranchImg.addEventListener("dblclick", flyAway);
     }
 })();

@@ -1,8 +1,59 @@
+/* =============================================
+   THEME TOKENS
+   light-dark(light value, dark value). "color-scheme" picks which one:
+   both = follow the computer, or data-theme (set by theme.js) forces one.
+   The speech bubble has its own copy in content-script.js.
+   ============================================= */
+:root {
+    color-scheme: light dark;
+
+    --bg:           light-dark(#e6f3f8, #0b1a33);
+    --surface:      light-dark(#e6f3f8, #152a4e);
+    --border:       light-dark(#2f7692, #2b4774);
+    --hover:        light-dark(#d3eaf3, #1f3a66);
+    --text:         light-dark(#2f7692, #f4efe6);
+    --muted:        light-dark(#a8cbdd, #a9bdda);
+    --heading:      light-dark(#f09a55, #f09a55);
+    --label:        light-dark(#2f7692, #f09a55);
+    --accent:       light-dark(#ffb884, #d9691f);
+    --accent-hover: light-dark(#f4efe6, #ee8136);
+    --on-accent:    light-dark(#d9691f, #0b1a33);
+    --success:      light-dark(#2c7a4b, #6fd08c);
+    --danger:       light-dark(#b3303c, #ff8a8a);
+    --shadow:       light-dark(rgba(20, 56, 74, 0.2), rgba(0, 0, 0, 0.45));
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
 /* General Styles */
-* {
-    font-family: Arial;
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--bg);
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+button, input, select {
+    font: inherit;
     color: inherit;
+    margin: 0;
     background-color: transparent;
+}
+
+button {
+    cursor: pointer;
 }
 
 /* Flex Container */
@@ -14,21 +65,21 @@
     justify-content: center;
     flex-direction: column;
     padding: 10px;
-    background-color: #0388A6;
+    background-color: var(--bg);
 }
 
 /* Header Styling */
 h1, h2 {
-    font-family: Arial Black;
+    font-family: "Arial Black", Arial, sans-serif;
     font-size: 40px;
-    color: #04668C;
+    color: var(--heading);
     text-align: left;
     position: relative;
 }
 
 h2, h3, h4 {
     font-size: 25px;
-    color: #F2A007;
+    color: var(--label);
     text-align: center;
     background-color: transparent;
 }
@@ -81,7 +132,7 @@ h4 {
 /* Input and Button Styling */
 input[type="text"], input[type="text"]:hover, input[type="number"] {
     border: none;
-    color: #F28705;
+    color: var(--text);
     border-radius: 5px;
     margin-right: 5px;
     padding-left: 5px;
@@ -93,7 +144,7 @@ input[type="number"] {
 }
 
 input:hover {
-    background-color: rgba(4, 102, 140, 0.5);
+    background-color: var(--hover);
 }
 
 button {
@@ -112,7 +163,7 @@ div, ul, li {
 
 /* Placeholder Styling */
 ::placeholder {
-    color: #F2A007;
+    color: var(--label);
 }
 
 .notDrag {
@@ -139,7 +190,7 @@ div, ul, li {
 
 /* Settings' Fancy Checkboxes */
 input[type="range"] {
-    accent-color: #F28705;
+    accent-color: var(--label);
 }
 
 
@@ -147,7 +198,7 @@ input[type="range"] {
 
 .section-title {
     font-size: 20px;
-    border: 5px solid #04668C;
+    border: 5px solid var(--border);
     border-radius: 10px;
     padding: 8px;
     margin-top: 15px;
@@ -165,22 +216,22 @@ input[type="range"] {
 .bible-manager label, label {
     font-size: 13px;
     font-weight: bold;
-    color: #F2A007;
+    color: var(--label);
     margin-top: 5px;
 }
 
 .bible-manager select {
     width: 100%;
-    color: #F28705;
-    background-color: #04668C;
-    border: 2px solid #04668C;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 2px solid var(--border);
     border-radius: 6px;
     padding: 8px;
 }
 
 .bible-manager select option {
-    background-color: #04668C;
-    color: #F2A007;
+    background-color: var(--surface);
+    color: var(--label);
 }
 
 .verse-number-row, .dove-interaction-inputs {
@@ -199,9 +250,9 @@ input[type="range"] {
 
 .verse-number-row input, .dove-interaction-inputs input {
     width: 100%;
-    background-color: #04668C;
-    color: #F2A007;
-    border: 2px solid #04668C;
+    background-color: var(--surface);
+    color: var(--label);
+    border: 2px solid var(--border);
     border-radius: 6px;
     padding: 8px;
     box-sizing: border-box;
@@ -210,14 +261,14 @@ input[type="range"] {
 .add-verse-button, .show-dove-button {
     width: 100%;
     margin: 8px 0;
-    background-color: #F2A007;
-    color: #04668C;
+    background-color: var(--accent);
+    color: var(--on-accent);
     font-weight: bold;
     border-radius: 8px;
 }
 
 .add-verse-button:hover, .show-dove-button:hover {
-    background-color: #F28705;
+    background-color: var(--accent-hover);
 }
 
 .add-verse-button:disabled, .show-dove-button:disabled {
@@ -227,8 +278,8 @@ input[type="range"] {
 
 .show-dove-button-off, .show-dove-button-off:hover {
     background-color: transparent;
-    color: #F2A007;
-    border: 2px solid #F2A007;
+    color: var(--accent);
+    border: 2px solid var(--accent);
 }
 
 .verse-collection {
@@ -239,8 +290,8 @@ input[type="range"] {
 }
 
 .verse-card {
-    background-color: #04668C;
-    border: 2px solid #04668C;
+    background-color: var(--surface);
+    border: 2px solid var(--border);
     border-radius: 8px;
     padding: 10px;
     display: flex;
@@ -256,25 +307,25 @@ input[type="range"] {
 }
 
 .verse-card-details strong {
-    color: #F2A007;
+    color: var(--label);
     font-size: 15px;
 }
 
 .verse-translation {
-    color: #b9e8f3;
+    color: var(--muted);
     font-size: 11px;
 }
 
 .verse-card-details p {
-    color: #ffffff;
+    color: var(--text);
     font-size: 13px;
     line-height: 1.5;
     margin: 5px 0;
 }
 
 .delete-verse-button {
-    background-color: #F28705;
-    color: #04668C;
+    background-color: var(--accent);
+    color: var(--on-accent);
     font-weight: bold;
     padding: 5px 10px;
     align-self: flex-end;
@@ -282,12 +333,12 @@ input[type="range"] {
 }
 
 .delete-verse-button:hover {
-    background-color: #F2A007;
+    background-color: var(--accent-hover);
 }
 
 .empty-collection {
     text-align: center;
-    color: #F2A007;
+    color: var(--label);
     font-size: 13px;
     padding: 10px;
 }
@@ -300,7 +351,7 @@ input[type="range"] {
 
 .bible-manager input:focus,
 .bible-manager select:focus {
-    outline: 2px solid #F2A007;
+    outline: 2px solid var(--label);
 }
 
 /* scrollbar */
@@ -313,7 +364,7 @@ input[type="range"] {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #F2A007;
+    background: var(--label);
     border-radius: 20px;
 }
 /* Anything with the hidden attribute stays hidden,
@@ -342,7 +393,7 @@ input[type="range"] {
 }
 
 .section-toggle:focus-visible {
-    outline: 2px solid #F2A007;
+    outline: 2px solid var(--label);
     outline-offset: 4px;
 }
 
@@ -350,8 +401,8 @@ input[type="range"] {
     width: 10px;
     height: 10px;
     margin-right: 6px;
-    border-right: 3px solid #F2A007;
-    border-bottom: 3px solid #F2A007;
+    border-right: 3px solid var(--label);
+    border-bottom: 3px solid var(--label);
     transform: rotate(45deg);          /* pointing down = open */
     transition: transform 0.2s ease;
 }
@@ -366,21 +417,21 @@ input[type="range"] {
     width: 100%;
     margin: 0 0 8px;
     background-color: transparent;
-    color: #F2A007;
-    border: 2px solid #F2A007;
+    color: var(--accent);
+    border: 2px solid var(--accent);
     font-weight: bold;
     border-radius: 8px;
 }
 
 .view-verses-button:hover {
-    background-color: #04668C;
+    background-color: var(--hover);
 }
 
 /* VERSES WINDOW */
 
 body.verses-window {
     margin: 0;
-    background-color: #0388A6;
+    background-color: var(--bg);
 }
 
 .verses-window-container {
@@ -404,10 +455,7 @@ body.verses-window {
 }
 
 .toast {
-    /* Colours live here so a theme can change them in one place */
-    --toast-bg: #012a3a;
-    --toast-text: #ffffff;
-    --toast-accent: #F2A007;
+    --toast-accent: var(--label);
 
     position: relative;
     display: flex;
@@ -416,15 +464,16 @@ body.verses-window {
     padding: 12px 10px 16px 12px;   /* extra room at the bottom for the line */
     border-radius: 10px;
     overflow: hidden;               /* keeps the line inside the rounded corners */
-    background-color: var(--toast-bg);
-    color: var(--toast-text);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px var(--shadow);
     pointer-events: none;           /* clicks go through to the controls underneath */
     animation: toast-in 0.25s ease-out;
 }
 
-.toast-success { --toast-accent: #6fd08c; }
-.toast-error   { --toast-accent: #ff8a8a; }
+.toast-success { --toast-accent: var(--success); }
+.toast-error   { --toast-accent: var(--danger); }
 
 .toast.leaving {
     animation: toast-out 0.25s ease-in forwards;
@@ -440,7 +489,7 @@ body.verses-window {
     justify-content: center;
     font-size: 13px;
     font-weight: bold;
-    color: var(--toast-bg);
+    color: var(--surface);
     background-color: var(--toast-accent);
 }
 
@@ -448,7 +497,7 @@ body.verses-window {
     flex: 1;
     font-size: 14px;
     line-height: 1.3;
-    color: var(--toast-text);
+    color: var(--text);
     background-color: transparent;
 }
 
@@ -462,7 +511,7 @@ body.verses-window {
     line-height: 1;
     cursor: pointer;
     opacity: 0.7;
-    color: var(--toast-text);
+    color: var(--text);
     background-color: transparent;
 }
 
@@ -538,6 +587,49 @@ body.verses-window {
     }
 }
 
-.toast:not(.show) {
-    display: flex !important; /* from Bootstraps own CSS, to override the default display:none */
+/* THEME PICKER */
+.theme-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 0;
+    border: none;
+}
+
+.theme-picker legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 4px;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--label);
+}
+
+.theme-picker label {
+    flex: 1;
+    margin: 0;
+    padding: 6px;
+    text-align: center;
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.theme-picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+.theme-picker label:has(input:checked) {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.theme-picker label:has(input:focus-visible) {
+    outline: 2px solid var(--label);
+    outline-offset: 2px;
 }

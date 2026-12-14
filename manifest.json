@@ -3,6 +3,7 @@
     "version": "2.1.0",
     "description": "Display Bible verses on your current tab through a dove which flies down from the top of the page. The dove will display a Bible verse in a speech bubble.",
     "manifest_version": 3,
+    "minimum_chrome_version": "123",
     "author": "Arianna Mulligan",
     "web_accessible_resources": [
         {
