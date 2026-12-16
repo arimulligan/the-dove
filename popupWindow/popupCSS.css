@@ -2,6 +2,7 @@
    THEME TOKENS
    light-dark(light value, dark value). "color-scheme" picks which one:
    both = follow the computer, or data-theme (set by theme.js) forces one.
+   data-theme="old" swaps in the old, fixed colours instead.
    The speech bubble has its own copy in content-script.js.
    ============================================= */
 :root {
@@ -25,6 +26,49 @@
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"]  { color-scheme: dark; }
+
+/* "Old colours": the palette used before light and dark themes existed.
+   Plain colours, so it looks the same whatever the computer's setting is. */
+:root[data-theme="old"] {
+    color-scheme: light;
+
+    --bg:           #0388A6;
+    --surface:      #04668C;
+    --border:       #04668C;
+    --hover:        #04668C;
+    --text:         #ffffff;
+    --muted:        #b9e8f3;
+    --heading:      #04668C;
+    --label:        #F2A007;
+    --accent:       #F2A007;
+    --accent-hover: #F28705;
+    --on-accent:    #04668C;
+    --success:      #6fd08c;
+    --danger:       #ff8a8a;
+    --shadow:       rgba(0, 0, 0, 0.35);
+}
+
+/* The few places where the old design didn't match the tokens above */
+:root[data-theme="old"] .bible-manager select {
+    color: #F28705;
+}
+
+:root[data-theme="old"] .delete-verse-button {
+    background-color: #F28705;
+}
+
+:root[data-theme="old"] .delete-verse-button:hover {
+    background-color: #F2A007;
+}
+
+:root[data-theme="old"] .toast {
+    background-color: #012a3a;
+    border-color: transparent;
+}
+
+:root[data-theme="old"] .toast-icon {
+    color: #012a3a;
+}
 
 /* General Styles */
 *, *::before, *::after {
@@ -274,12 +318,6 @@ input[type="range"] {
 .add-verse-button:disabled, .show-dove-button:disabled {
     opacity: 0.6;
     cursor: wait;
-}
-
-.show-dove-button-off, .show-dove-button-off:hover {
-    background-color: transparent;
-    color: var(--accent);
-    border: 2px solid var(--accent);
 }
 
 .verse-collection {
@@ -566,7 +604,8 @@ body.verses-window {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .section-arrow {
+    .section-arrow,
+    .switch::after {
         transition: none;
     }
 
@@ -587,6 +626,116 @@ body.verses-window {
     }
 }
 
+/* LABELS WITH A ? HELP ICON */
+
+.label-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.label-row label,
+.setting-label {
+    margin-top: 0;
+}
+
+.help-icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--label);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    color: var(--label);
+    background-color: transparent;
+}
+
+.help-icon:hover,
+.help-icon[aria-expanded="true"] {
+    color: var(--bg);
+    background-color: var(--label);
+}
+
+.help-icon:focus-visible {
+    outline: 2px solid var(--label);
+    outline-offset: 2px;
+}
+
+.help-text {
+    width: 100%;
+    margin: 0;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 8px;
+}
+
+/* ON / OFF SWITCH (verse puzzles) */
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+.setting-label {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--label);
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+}
+
+.switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--label);
+    transition: transform 0.2s ease;
+}
+
+.switch[aria-checked="true"] {
+    border-color: var(--accent);
+    background-color: var(--accent);
+}
+
+.switch[aria-checked="true"]::after {
+    transform: translateX(20px);
+    background-color: var(--on-accent);
+}
+
+.switch:focus-visible {
+    outline: 2px solid var(--label);
+    outline-offset: 2px;
+}
+
 /* THEME PICKER */
 .theme-picker {
     display: flex;
@@ -605,6 +754,11 @@ body.verses-window {
     font-size: 13px;
     font-weight: bold;
     color: var(--label);
+}
+
+/* A second heading in the same box (Season) gets some space above it */
+.theme-picker legend:not(:first-child) {
+    margin-top: 8px;
 }
 
 .theme-picker label {

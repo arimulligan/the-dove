@@ -26,10 +26,16 @@
                 </button>
             </h3>
             <div id="designSectionBody" class="section-body theme-picker">
-                <legend>Theme</legend>
-                <label><input type="radio" name="theme" value="system" checked>System</label>
+                <legend>Theme Colours</legend>
+                <label><input type="radio" name="theme" value="old">Old</label>
                 <label><input type="radio" name="theme" value="light">Light</label>
                 <label><input type="radio" name="theme" value="dark">Dark</label>
+
+                <legend>The Branch's Season</legend>
+                <label><input type="radio" name="season" value="autumn" checked>Autumn</label>
+                <label><input type="radio" name="season" value="winter">Winter</label>
+                <label><input type="radio" name="season" value="spring">Spring</label>
+                <label><input type="radio" name="season" value="summer">Summer</label>
             </div>
         </section>
 
@@ -45,33 +51,53 @@
             </h3>
 
             <div id="doveSectionBody" class="column-container section-body">
-                <button id="onOrOff" class="show-dove-button"></button>
-
-                <!-- Hidden while verses are turned off -->
-                <div class="column-container dove-dependent">
-                    <button id="showDoveNow" class="show-dove-button">
-                        Show the dove on my tab now!
-                    </button>
-
+                <div class="column-container">
                     <div class="dove-interaction-inputs">
                         <div>
-                            <label for="remIntervals">Verse frequency (in minutes)</label>
+                            <div class="label-row">
+                                <label for="remIntervals">Verse frequency (in minutes)</label>
+                                <button type="button"
+                                        class="help-icon"
+                                        aria-label="What does verse frequency do?"
+                                        aria-expanded="false"
+                                        aria-controls="doveInputHelp"
+                                        data-help-target="doveInputHelp"
+                                        data-help-text="How often the dove flies down onto your tab with a verse, in minutes. For example, 90 means about once every hour and a half. You can choose anything from 10 to 300.">?</button>
+                            </div>
                             <input id="remIntervals"
                                     type="number"
                                     min="10"
                                     max="300"
                                     value="90">
                         </div>
-                        <div>
-                            <label for="position">Horizontal Position</label>
+                        <div style="margin-top: auto;">
+                            <div class="label-row">
+                                <label for="position">Horizontal Position</label>
+                                <button type="button"
+                                        class="help-icon"
+                                        aria-label="What does horizontal position do?"
+                                        aria-expanded="false"
+                                        aria-controls="doveInputHelp"
+                                        data-help-target="doveInputHelp"
+                                        data-help-text="Where the dove and its speech bubble sit across your screen, as a percentage from the left edge. 0 is the far left and 77 is the far right. The default is 60.">?</button>
+                            </div>
                             <input id="position"
                                     type="number"
                                     min="0"
-                                    max="100"
+                                    max="77"
                                     value="60">
                         </div>
                         <div style="margin-top: auto;">
-                            <label for="fontSize">Font Size</label>
+                            <div class="label-row">
+                                <label for="fontSize">Font Size</label>
+                                <button type="button"
+                                        class="help-icon"
+                                        aria-label="What does font size do?"
+                                        aria-expanded="false"
+                                        aria-controls="doveInputHelp"
+                                        data-help-target="doveInputHelp"
+                                        data-help-text="How big the words are in the dove's speech bubble, in points (pt). Pick a bigger number if the verse is hard to read. You can choose anything from 8 to 72.">?</button>
+                            </div>
                             <input id="fontSize"
                                     type="number"
                                     min="8"
@@ -79,12 +105,38 @@
                                     value="12">
                         </div>
                     </div>
+
+                    <!-- Shows the explanation for whichever ? was pressed -->
+                    <p id="doveInputHelp" class="help-text" role="status" hidden></p>
+
+                    <div class="setting-row">
+                        <div class="label-row">
+                            <span id="clozeLabel" class="setting-label">Verse puzzles</span>
+                            <button type="button"
+                                    class="help-icon"
+                                    aria-label="What are verse puzzles?"
+                                    aria-expanded="false"
+                                    aria-controls="clozeHelp"
+                                    data-help-target="clozeHelp"
+                                    data-help-text="When this is on, the dove brings a verse puzzle every other visit: one word is missing from the verse and you try to guess it. The visits in between show a normal verse. Turn it off if you always want the full verse.">?</button>
+                        </div>
+                        <button type="button"
+                                id="clozeToggle"
+                                class="switch"
+                                role="switch"
+                                aria-checked="true"
+                                aria-labelledby="clozeLabel"></button>
+                    </div>
+                    <p id="clozeHelp" class="help-text" role="status" hidden></p>
+
+                    <button id="showDoveNow" class="show-dove-button">
+                        Show the dove on my tab now!
+                    </button>
                 </div>
             </div>
             </section>
 
-            <!-- Whole section is hidden while verses are turned off -->
-            <section class="settings-section dove-dependent">
+            <section class="settings-section">
             <h3 class="section-title">
                 <button class="section-toggle"
                         data-section="bible"
@@ -120,10 +172,10 @@
                     <div>
                         <label for="chapterInput">Chapter</label>
                         <input id="chapterInput"
-                               type="number"
-                               min="1"
-                               placeholder="1"
-                               value="1">
+                            type="number"
+                            min="1"
+                            placeholder="1"
+                            value="1">
                     </div>
 
                     <div>
@@ -132,10 +184,10 @@
                         </label>
 
                         <input id="startVerseInput"
-                               type="number"
-                               min="1"
-                               placeholder="1"
-                               value="1">
+                            type="number"
+                            min="1"
+                            placeholder="1"
+                            value="1">
                     </div>
 
                     <div>
@@ -144,10 +196,10 @@
                         </label>
 
                         <input id="endVerseInput"
-                               type="number"
-                               min="1"
-                               placeholder="1"
-                               value="1">
+                            type="number"
+                            min="1"
+                            placeholder="1"
+                            value="1">
                     </div>
                 </div>
 

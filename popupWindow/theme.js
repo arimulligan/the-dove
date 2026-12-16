@@ -1,23 +1,38 @@
 // Applies the chosen theme to the popup and the verses window.
-// "system" (the default) leaves the CSS to follow the computer's setting.
+//
+// Themes: "old" (the colours from before light and dark existed),
+// "light" and "dark".
+//
+// Until the person picks one, no theme is saved and the CSS follows the
+// computer's light or dark setting. The Light or Dark button that matches
+// is ticked, so the screen always shows what is being used.
+// (An old saved value of "system" counts as "nothing picked yet".)
 (() => {
-    const THEMES = ["system", "light", "dark"];
+    const THEMES = ["old", "light", "dark"];
+    const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+    let chosen = null; // null = follow the computer
+
+    function tickMatchingRadio() {
+        const shown = chosen ?? (systemIsDark.matches ? "dark" : "light");
+        const radio = document.querySelector(`input[name="theme"][value="${shown}"]`);
+        if (radio) radio.checked = true;
+    }
 
     function applyTheme(value) {
-        const theme = THEMES.includes(value) ? value : "system";
+        chosen = THEMES.includes(value) ? value : null;
 
-        if (theme === "system") {
-            delete document.documentElement.dataset.theme;
+        if (chosen) {
+            document.documentElement.dataset.theme = chosen;
+            // A local copy, so the next window opens in the right colours
+            // without waiting for chrome.storage
+            localStorage.setItem("theme", chosen);
         } else {
-            document.documentElement.dataset.theme = theme;
+            delete document.documentElement.dataset.theme;
+            localStorage.removeItem("theme");
         }
 
-        // A local copy, so the next window opens in the right colours
-        // without waiting for chrome.storage
-        localStorage.setItem("theme", theme);
-
-        const radio = document.querySelector(`input[name="theme"][value="${theme}"]`);
-        if (radio) radio.checked = true;
+        tickMatchingRadio();
     }
 
     applyTheme(localStorage.getItem("theme"));
@@ -32,6 +47,11 @@
 
         const { theme } = await chrome.storage.sync.get("theme");
         applyTheme(theme);
+    });
+
+    // If nothing has been picked, keep the ticked button matching the computer
+    systemIsDark.addEventListener("change", () => {
+        if (!chosen) tickMatchingRadio();
     });
 
     // Keeps an already open verses window in step with the popup

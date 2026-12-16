@@ -1,5 +1,8 @@
 document.addEventListener("DOMContentLoaded", async () => {
     loadSettings();
+    setupHelpIcons();
+    setupClozeToggle();
+    setupSeasonPicker();
     setupCollapsibleSections();
 
     await initializeBibleManager();
@@ -51,31 +54,6 @@ function loadSettings() {
             setupNumberSetting(setting, data[setting.key]);
         });
     });
-
-    function onOrOffButton(storageVar, elementId) {
-        const button = document.getElementById(elementId);
-
-        chrome.storage.local.get(storageVar, result => {
-            applyOnOffState(button, result[storageVar] ?? true);
-        });
-
-        button.addEventListener("click", () => {
-            chrome.storage.local.get(storageVar, result => {
-                const current = result[storageVar] ?? true;
-                const next = !current;
-
-                chrome.storage.local.set(
-                    { [storageVar]: next },
-                    () => applyOnOffState(button, next)
-                );
-            });
-        });
-    }
-
-    onOrOffButton(
-        "showDoveIndefinitely",
-        "onOrOff"
-    );
 
     const showDoveNow =
         document.getElementById("showDoveNow");
@@ -169,21 +147,107 @@ function setupNumberSetting(setting, savedValue) {
     });
 }
 
-/**
- * Updates the on/off button text and hides every other
- * setting while the dove's verses are turned off.
- */
-function applyOnOffState(button, enabled) {
-    if (enabled) {
-        button.classList.add("show-dove-button-off");
-        button.textContent = "Turn off the dove indefinitely";
-    } else {
-        button.classList.remove("show-dove-button-off");
-        button.textContent = "Turn on the dove";
-    }
+// =============================================
+// HELP ICONS (the little ? buttons)
+// =============================================
 
-    document.querySelectorAll(".dove-dependent").forEach(element => {
-        element.hidden = !enabled;
+/**
+ * Each ? button names a text panel (data-help-target) and the words to put
+ * in it (data-help-text). Several buttons can share one panel: pressing a
+ * different ? swaps the words, pressing the same ? again closes it.
+ */
+function setupHelpIcons() {
+    const icons = document.querySelectorAll(".help-icon");
+
+    icons.forEach(icon => {
+        // Also shows the explanation as a tooltip when hovering with a mouse
+        icon.title = icon.dataset.helpText;
+
+        icon.addEventListener("click", () => {
+            const panel = document.getElementById(icon.dataset.helpTarget);
+            const wasOpen = icon.getAttribute("aria-expanded") === "true";
+
+            icons.forEach(other => {
+                if (other.dataset.helpTarget === icon.dataset.helpTarget) {
+                    other.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            if (wasOpen) {
+                panel.hidden = true;
+                return;
+            }
+
+            icon.setAttribute("aria-expanded", "true");
+            panel.textContent = icon.dataset.helpText;
+            panel.hidden = false;
+        });
+    });
+}
+
+// =============================================
+// VERSE PUZZLE SWITCH
+// =============================================
+
+// Keep in sync with CLOZE_SETTING_KEY and CLOZE_DEFAULT in content-script.js
+const CLOZE_SETTING_KEY = "verseClozeEnabled";
+const CLOZE_DEFAULT = true;
+
+function setupClozeToggle() {
+    const toggle = document.getElementById("clozeToggle");
+
+    const show = enabled => {
+        toggle.setAttribute("aria-checked", String(enabled));
+        toggle.title = enabled ? "Verse puzzles are on" : "Verse puzzles are off";
+    };
+
+    chrome.storage.local.get(CLOZE_SETTING_KEY, result => {
+        show(result[CLOZE_SETTING_KEY] ?? CLOZE_DEFAULT);
+    });
+
+    toggle.addEventListener("click", () => {
+        const next = toggle.getAttribute("aria-checked") !== "true";
+
+        chrome.storage.local.set({ [CLOZE_SETTING_KEY]: next }, () => {
+            show(next);
+
+            showToast(
+                next
+                    ? "Verse puzzles are on. Every other visit, the dove will hide a word for you to guess."
+                    : "Verse puzzles are off. The dove will always show the full verse.",
+                "success",
+                { id: "setting-cloze" }
+            );
+        });
+    });
+}
+
+// =============================================
+// SEASON PICKER
+// =============================================
+
+// Keep in sync with DEFAULT_SEASON and SEASON_IMAGES in content-script.js
+const SEASONS = ["autumn", "winter", "spring", "summer"];
+const DEFAULT_SEASON = "autumn";
+
+function setupSeasonPicker() {
+    const radios = document.querySelectorAll('input[name="season"]');
+
+    chrome.storage.sync.get("season", ({ season }) => {
+        const current = SEASONS.includes(season) ? season : DEFAULT_SEASON;
+        radios.forEach(radio => { radio.checked = radio.value === current; });
+    });
+
+    radios.forEach(radio => {
+        radio.addEventListener("change", () => {
+            chrome.storage.sync.set({ season: radio.value });
+
+            showToast(
+                `The dove and its tree will now look like ${radio.value}.`,
+                "success",
+                { id: "setting-season" }
+            );
+        });
     });
 }
 
