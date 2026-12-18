@@ -10,12 +10,12 @@
 
     --bg:           light-dark(#e6f3f8, #0b1a33);
     --surface:      light-dark(#e6f3f8, #152a4e);
-    --border:       light-dark(#2f7692, #2b4774);
+    --border:       light-dark(#a9bdda, #2b4774);
     --hover:        light-dark(#d3eaf3, #1f3a66);
-    --text:         light-dark(#2f7692, #f4efe6);
-    --muted:        light-dark(#a8cbdd, #a9bdda);
+    --text:         light-dark(#1f3a66, #f4efe6);
+    --muted:        light-dark(#a9bdda, #a9bdda);
     --heading:      light-dark(#f09a55, #f09a55);
-    --label:        light-dark(#2f7692, #f09a55);
+    --label:        light-dark(#2b4774, #f09a55);
     --accent:       light-dark(#ffb884, #d9691f);
     --accent-hover: light-dark(#f4efe6, #ee8136);
     --on-accent:    light-dark(#d9691f, #0b1a33);
@@ -46,28 +46,6 @@
     --success:      #6fd08c;
     --danger:       #ff8a8a;
     --shadow:       rgba(0, 0, 0, 0.35);
-}
-
-/* The few places where the old design didn't match the tokens above */
-:root[data-theme="old"] .bible-manager select {
-    color: #F28705;
-}
-
-:root[data-theme="old"] .delete-verse-button {
-    background-color: #F28705;
-}
-
-:root[data-theme="old"] .delete-verse-button:hover {
-    background-color: #F2A007;
-}
-
-:root[data-theme="old"] .toast {
-    background-color: #012a3a;
-    border-color: transparent;
-}
-
-:root[data-theme="old"] .toast-icon {
-    color: #012a3a;
 }
 
 /* General Styles */
@@ -123,7 +101,7 @@ h1, h2 {
 
 h2, h3, h4 {
     font-size: 25px;
-    color: var(--label);
+    color: var(--heading);
     text-align: center;
     background-color: transparent;
 }
@@ -295,7 +273,7 @@ input[type="range"] {
 .verse-number-row input, .dove-interaction-inputs input {
     width: 100%;
     background-color: var(--surface);
-    color: var(--label);
+    color: var(--text);
     border: 2px solid var(--border);
     border-radius: 6px;
     padding: 8px;
@@ -387,8 +365,8 @@ input[type="range"] {
     overflow-x: hidden;
 }
 
-.bible-manager input:focus,
-.bible-manager select:focus {
+input:focus,
+select:focus {
     outline: 2px solid var(--label);
 }
 
@@ -428,6 +406,7 @@ input[type="range"] {
     color: inherit;
     text-align: left;
     cursor: pointer;
+    color: var(--border);
 }
 
 .section-toggle:focus-visible {
@@ -439,8 +418,8 @@ input[type="range"] {
     width: 10px;
     height: 10px;
     margin-right: 6px;
-    border-right: 3px solid var(--label);
-    border-bottom: 3px solid var(--label);
+    border-right: 3px solid var(--border);
+    border-bottom: 3px solid var(--border);
     transform: rotate(45deg);          /* pointing down = open */
     transition: transform 0.2s ease;
 }

@@ -585,7 +585,7 @@
             #The-Dove-Extension-Area[data-theme="old"] {
                 --bubble-bg: #04668c;
                 --bubble-border: #04668c;
-                --bubble-text: #ffffff;
+                --bubble-text: #F28705;
                 --accent: #F2A007;
                 --accent-hover: #F28705;
                 --on-accent: #04668C;
@@ -706,7 +706,7 @@
             }
 
             #The-Dove-Extension-Area input.dove-input:focus {
-                outline: 2px solid var(--bubble-text);
+                outline: 2px solid var(--bubble-border);
                 outline-offset: 1px;
             }
 
@@ -732,7 +732,7 @@
             }
 
             #The-Dove-Extension-Area button:focus-visible {
-                outline: 2px solid var(--bubble-text);
+                outline: 2px solid var(--bubble-border);
                 outline-offset: 2px;
             }
 
