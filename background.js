@@ -189,11 +189,6 @@ async function findTimerTab() {
 }
 
 async function runReminderLogic() {
-    const { showDoveIndefinitely = true } =
-        await chrome.storage.local.get('showDoveIndefinitely');
-
-    if (!showDoveIndefinitely) return;
-
     const result = await showDoveOnTab(await findTimerTab());
 
     if (!result.ok) {
@@ -233,6 +228,10 @@ chrome.runtime.onStartup.addListener(() => {
 });
 
 chrome.runtime.onInstalled.addListener(() => {
+    // The on/off button was removed. Clear its old setting so nobody
+    // who had switched the dove off is left without it.
+    chrome.storage.local.remove('showDoveIndefinitely');
+
     chrome.scripting.unregisterContentScripts({ ids: [LEGACY_SCRIPT_ID] })
         .catch(() => { /* nothing was registered, which is fine */ });
 
