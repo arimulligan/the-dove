@@ -538,7 +538,7 @@
         risingBranchImg.style.left = `${position}%`;
         risingBranchImg.style.width = "400px";
         risingBranchImg.style.height = "250px";
-        risingBranchImg.style.zIndex = "999";
+        risingBranchImg.style.zIndex = "1000";
         risingBranchImg.style.bottom = "0%";
         risingBranchImg.style.animation = "branchMoveUp 5s linear";
         risingBranchImg.style.cursor = "default";
